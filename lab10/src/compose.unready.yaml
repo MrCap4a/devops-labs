@@ -1,0 +1,4 @@
+# Only used to reproduce a database that starts slowly.
+services:
+  db:
+    entrypoint: ["/bin/sh", "-ec", "sleep 15; exec docker-entrypoint.sh postgres"]

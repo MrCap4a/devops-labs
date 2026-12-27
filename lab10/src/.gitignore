@@ -1,0 +1,10 @@
+.tools/
+coverage.out
+coverage.html
+*.log
+*.tmp
+.env
+server
+server.exe
+
+.env

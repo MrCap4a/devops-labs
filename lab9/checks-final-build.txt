@@ -1,0 +1,102 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 622B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/golang:1.24-bookworm
+#2 DONE 0.4s
+
+#3 [internal] load metadata for docker.io/library/alpine:3.22
+#3 DONE 0.8s
+
+#4 [builder 1/5] FROM docker.io/library/golang:1.24-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac
+#4 resolve docker.io/library/golang:1.24-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac 0.1s done
+#4 DONE 0.1s
+
+#5 [builder 2/5] WORKDIR /app
+#5 CACHED
+
+#6 [builder 3/5] COPY go.mod .
+#6 CACHED
+
+#7 [builder 4/5] COPY main.go main_test.go ./
+#7 DONE 0.2s
+
+#8 [packer 1/4] FROM docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+#8 resolve docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f 0.1s done
+#8 sha256:710f3da1112f360bed5d2908205aeee86b9d04ecd471354cf7049a2f0bdb5c72 3.79MB / 3.79MB 14.9s done
+#8 extracting sha256:710f3da1112f360bed5d2908205aeee86b9d04ecd471354cf7049a2f0bdb5c72 0.7s done
+#8 DONE 15.8s
+
+#9 [packer 2/4] RUN apk add --no-cache upx
+#9 1.221 fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/APKINDEX.tar.gz
+#9 1.995 fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/community/x86_64/APKINDEX.tar.gz
+#9 3.186 (1/3) Installing libgcc (14.2.0-r6)
+#9 3.284 (2/3) Installing libstdc++ (14.2.0-r6)
+#9 3.589 (3/3) Installing upx (5.0.2-r0)
+#9 3.906 Executing busybox-1.37.0-r20.trigger
+#9 3.949 OK: 13 MiB in 19 packages
+#9 DONE 4.4s
+
+#10 [builder 5/5] RUN go test ./... && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /length .
+#10 27.15 ok  	length-service	0.020s
+#10 DONE 52.6s
+
+#11 [packer 3/4] COPY --from=builder /length /length
+#11 DONE 0.3s
+
+#12 [internal] load .dockerignore
+#12 transferring context: 139B done
+#12 DONE 0.0s
+
+#13 [internal] load build context
+#13 transferring context: 86B done
+#13 DONE 0.0s
+
+#14 [builder 4/5] COPY main.go main_test.go ./
+#14 CACHED
+
+#15 [builder 5/5] RUN go test ./... && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /length .
+#15 CACHED
+
+#16 [builder 3/5] COPY go.mod .
+#16 CACHED
+
+#17 [packer 3/4] COPY --from=builder /length /length
+#17 CACHED
+
+#18 [packer 4/4] RUN upx -1 /length && upx -t /length
+#18 0.402                        Ultimate Packer for eXecutables
+#18 0.402                           Copyright (C) 1996 - 2025
+#18 0.876 UPX 5.0.2       Markus Oberhumer, Laszlo Molnar & John Reiser   Jul 20th 2025
+#18 0.876 
+#18 0.876         File size         Ratio      Format      Name
+#18 0.876    --------------------   ------   -----------   -----------
+#18 0.876    6217912 ->   2928912   47.10%   linux/amd64   length
+#18 0.876 
+#18 0.876 Packed 1 file.
+#18 0.887                        Ultimate Packer for eXecutables
+#18 0.887                           Copyright (C) 1996 - 2025
+#18 0.894 UPX 5.0.2       Markus Oberhumer, Laszlo Molnar & John Reiser   Jul 20th 2025
+#18 0.894 
+#18 0.894 testing /length [OK]
+#18 0.954 
+#18 0.954 Tested 1 file.
+#18 DONE 1.0s
+
+#19 [packed 1/1] COPY --from=packer /length /length
+#19 DONE 0.1s
+
+#20 exporting to image
+#20 exporting layers
+#20 exporting layers 0.3s done
+#20 exporting manifest sha256:3273a51aa4754e10dcc9262f1a3e909d07fb5f6e258487c256d5421ec6f3a2d7 0.0s done
+#20 exporting config sha256:3d7ba61edd625fa7bed72dbf6d46ea0d504fd123961dd442acdef4ba6fe427b7 0.0s done
+#20 exporting attestation manifest sha256:82a966bc4f1624a3d29f6c478dff70f1929149ac28f6c9a869f05962d09bdf9b
+#20 exporting attestation manifest sha256:82a966bc4f1624a3d29f6c478dff70f1929149ac28f6c9a869f05962d09bdf9b 0.1s done
+#20 exporting manifest list sha256:add1a6510af263132ed19003a4a2f7a17387e5909eff00d6ca9f3e8c93077446 0.0s done
+#20 naming to docker.io/library/dsh-length-lab9:final
+#20 naming to docker.io/library/dsh-length-lab9:final done
+#20 unpacking to docker.io/library/dsh-length-lab9:final 0.1s done
+#20 DONE 0.7s

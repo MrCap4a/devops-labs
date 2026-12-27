@@ -1,0 +1,14 @@
+### Создание номера
+POST http://localhost:8080/rooms
+Content-Type: application/json
+
+{"hotel_name":"Кавказ","room_number":"201","price_per_night":3500,"capacity":2}
+
+### Получение
+GET http://localhost:8080/rooms/1
+
+### Заселение
+POST http://localhost:8080/rooms/1/check-in
+
+### Повторное заселение должно вернуть 409
+POST http://localhost:8080/rooms/1/check-in

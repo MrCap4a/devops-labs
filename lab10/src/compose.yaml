@@ -1,0 +1,39 @@
+name: hotel-lab10
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${DB_NAME:?set DB_NAME}
+      POSTGRES_USER: ${DB_USER:?set DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    networks: [hotelnet]
+  migrate:
+    image: migrate/migrate:v4.18.3
+    volumes: [./migrations:/migrations:ro]
+    command: ["-path=/migrations", "-database=${DB_DSN:?set DB_DSN}", "up"]
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [hotelnet]
+  app:
+    build: .
+    environment:
+      DB_DSN: ${DB_DSN:?set DB_DSN}
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    networks: [hotelnet]
+networks:
+  hotelnet:
+volumes:
+  pgdata:

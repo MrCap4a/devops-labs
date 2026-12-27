@@ -1,0 +1,272 @@
+Docker engine: linux
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 360B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/golang:1.22-alpine
+#2 ...
+
+#3 [internal] load metadata for docker.io/library/alpine:3.20
+#3 DONE 1.1s
+
+#2 [internal] load metadata for docker.io/library/golang:1.22-alpine
+#2 DONE 1.6s
+
+#4 [internal] load .dockerignore
+#4 transferring context:
+#4 transferring context: 2B 0.0s done
+#4 DONE 0.2s
+
+#5 [stage-1 1/3] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#5 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc 0.2s done
+#5 CACHED
+
+#6 [builder 2/6] WORKDIR /app
+#6 CACHED
+
+#7 [builder 1/6] FROM docker.io/library/golang:1.22-alpine@sha256:1699c10032ca2582ec89a24a1312d986a3f094aed3d5c1147b19880afe40e052
+#7 resolve docker.io/library/golang:1.22-alpine@sha256:1699c10032ca2582ec89a24a1312d986a3f094aed3d5c1147b19880afe40e052 0.2s done
+#7 CACHED
+
+#8 [internal] load build context
+#8 transferring context: 36.73kB 0.1s done
+#8 DONE 0.3s
+
+#9 [stage-1 2/3] RUN adduser -D -u 10001 app
+#9 CACHED
+
+#10 [builder 3/6] COPY go.mod go.sum ./
+#10 CACHED
+
+#11 [builder 4/6] RUN go mod download
+#11 CACHED
+
+#12 [builder 5/6] COPY . .
+#12 CACHED
+
+#13 [builder 6/6] RUN CGO_ENABLED=0 go build -trimpath -o /hotel .
+#13 CACHED
+
+#14 [stage-1 3/3] COPY --from=builder /hotel /hotel
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:28334b23107e16019a96889801fe3d28346285df883e2458737064abdf6ba08e 0.0s done
+#15 exporting config sha256:44c1235e2962c5abad8ba17a385b0ac15b02fc56f8e29dc5c2490d8e73254de5 0.0s done
+#15 exporting attestation manifest sha256:424fbdd022049a92c4afc3db3af8e2fd0cc1f23f06b3fd2c8d1304742cfb7404
+#15 exporting attestation manifest sha256:424fbdd022049a92c4afc3db3af8e2fd0cc1f23f06b3fd2c8d1304742cfb7404 0.2s done
+#15 exporting manifest list sha256:1c0979e06c710ebea7dc1fd1a546261f02baaa1ef8a5d1e62100120c4ef8ed72 0.1s done
+#15 naming to docker.io/library/devops-hotel11:1.0.0 done
+#15 unpacking to docker.io/library/devops-hotel11:1.0.0 0.0s done
+#15 DONE 0.5s
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 360B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/alpine:3.20
+#2 DONE 0.6s
+
+#3 [internal] load metadata for docker.io/library/golang:1.22-alpine
+#3 DONE 0.6s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 0.0s
+#4 transferring context: 2B 0.0s done
+#4 DONE 0.1s
+
+#5 [stage-1 1/3] FROM docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#5 resolve docker.io/library/alpine:3.20@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc 0.2s done
+#5 CACHED
+
+#6 [builder 2/6] WORKDIR /app
+#6 CACHED
+
+#7 [builder 1/6] FROM docker.io/library/golang:1.22-alpine@sha256:1699c10032ca2582ec89a24a1312d986a3f094aed3d5c1147b19880afe40e052
+#7 resolve docker.io/library/golang:1.22-alpine@sha256:1699c10032ca2582ec89a24a1312d986a3f094aed3d5c1147b19880afe40e052 0.2s done
+#7 CACHED
+
+#8 [internal] load build context
+#8 transferring context: 659B 0.0s done
+#8 DONE 0.1s
+
+#9 [builder 5/6] COPY . .
+#9 CACHED
+
+#10 [builder 6/6] RUN CGO_ENABLED=0 go build -trimpath -o /hotel .
+#10 CACHED
+
+#11 [stage-1 2/3] RUN adduser -D -u 10001 app
+#11 CACHED
+
+#12 [builder 3/6] COPY go.mod go.sum ./
+#12 CACHED
+
+#13 [builder 4/6] RUN go mod download
+#13 CACHED
+
+#14 [stage-1 3/3] COPY --from=builder /hotel /hotel
+#14 CACHED
+
+#15 exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:0d820064c1540ff1ab4fb8a50d8c5f5b32bbcc6858635260372b4ea79367c6a7 0.0s done
+#15 exporting config sha256:422427c6d97a012c0379548c970091e15fed1cb77652c0257cab326fd9b8e9f9 0.0s done
+#15 exporting attestation manifest sha256:564f95f73e6ad5706d97a8b388d8272267ad7458ff0eae9364f796e99bede3cf
+#15 exporting attestation manifest sha256:564f95f73e6ad5706d97a8b388d8272267ad7458ff0eae9364f796e99bede3cf 0.2s done
+#15 exporting manifest list sha256:2030cfac83574f8cdd7e2a2e08ec37ffc84e5df175e4a3120c43908daba736dd
+#15 exporting manifest list sha256:2030cfac83574f8cdd7e2a2e08ec37ffc84e5df175e4a3120c43908daba736dd 0.1s done
+#15 naming to docker.io/library/devops-hotel11:1.1.0 0.0s done
+#15 unpacking to docker.io/library/devops-hotel11:1.1.0 0.0s done
+#15 DONE 0.6s
+Image: "devops-hotel11:1.0.0" with ID "sha256:1c0979e06c710ebea7dc1fd1a546261f02baaa1ef8a5d1e62100120c4ef8ed72" not yet present on node "devops-hotel-11-control-plane", loading...
+Image: "devops-hotel11:1.1.0" with ID "sha256:2030cfac83574f8cdd7e2a2e08ec37ffc84e5df175e4a3120c43908daba736dd" not yet present on node "devops-hotel-11-control-plane", loading...
+NAME                            STATUS   ROLES           AGE   VERSION
+devops-hotel-11-control-plane   Ready    control-plane   69s   v1.32.2
+deployment.apps/hotel created
+service/hotel created
+Waiting for deployment "hotel" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "hotel" rollout to finish: 1 of 2 updated replicas are available...
+deployment "hotel" successfully rolled out
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/hotel   2/2     2            2           3s
+
+NAME                         READY   STATUS    RESTARTS   AGE
+pod/hotel-5f956cbd7b-44vg2   1/1     Running   0          3s
+pod/hotel-5f956cbd7b-6j5vf   1/1     Running   0          3s
+
+NAME                 TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE
+service/hotel        ClusterIP   10.96.38.128   <none>        8080/TCP   3s
+service/kubernetes   ClusterIP   10.96.0.1      <none>        443/TCP    65s
+NAME          ADDRESSTYPE   PORTS   ENDPOINTS               AGE
+hotel-tv7vh   IPv4          8080    10.244.0.6,10.244.0.5   4s
+GET /health: 1.0.0
+deployment.apps/hotel scaled
+Waiting for deployment "hotel" rollout to finish: 2 of 4 updated replicas are available...
+Waiting for deployment "hotel" rollout to finish: 3 of 4 updated replicas are available...
+deployment "hotel" successfully rolled out
+NAME                     READY   STATUS    RESTARTS   AGE
+hotel-5f956cbd7b-44vg2   1/1     Running   0          11s
+hotel-5f956cbd7b-6j5vf   1/1     Running   0          11s
+hotel-5f956cbd7b-c7gtc   1/1     Running   0          4s
+hotel-5f956cbd7b-q9r2w   1/1     Running   0          4s
+deployment.apps/hotel scaled
+deployment "hotel" successfully rolled out
+deployment.apps/hotel image updated
+Waiting for deployment "hotel" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "hotel" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "hotel" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "hotel" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "hotel" rollout to finish: 1 old replicas are pending termination...
+deployment "hotel" successfully rolled out
+GET /health: 1.1.0
+deployment.apps/hotel rolled back
+Waiting for deployment "hotel" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "hotel" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "hotel" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "hotel" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "hotel" rollout to finish: 1 old replicas are pending termination...
+deployment "hotel" successfully rolled out
+GET /health: 1.0.0
+deployment.apps/hotel image updated
+Name:             hotel-8fb5bbdf-bkjkb
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             devops-hotel-11-control-plane/172.18.0.2
+Start Time:       Wed, 16 Dec 2026 22:13:30 +0300
+Labels:           app=hotel
+                  pod-template-hash=8fb5bbdf
+Annotations:      <none>
+Status:           Pending
+IP:               10.244.0.13
+IPs:
+  IP:           10.244.0.13
+Controlled By:  ReplicaSet/hotel-8fb5bbdf
+Containers:
+  app:
+    Container ID:   
+    Image:          localhost:1/devops-hotel11:missing-tag
+    Image ID:       
+    Port:           8080/TCP
+    Host Port:      0/TCP
+    State:          Waiting
+      Reason:       ImagePullBackOff
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:     250m
+      memory:  128Mi
+    Requests:
+      cpu:        100m
+      memory:     64Mi
+    Liveness:     http-get http://:http/health delay=0s timeout=1s period=10s #success=1 #failure=3
+    Readiness:    http-get http://:http/health delay=0s timeout=1s period=2s #success=1 #failure=3
+    Environment:  <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-jnhw6 (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-jnhw6:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    ConfigMapOptional:       <nil>
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age               From               Message
+  ----     ------     ----              ----               -------
+  Normal   Scheduled  16s               default-scheduler  Successfully assigned default/hotel-8fb5bbdf-bkjkb to devops-hotel-11-control-plane
+  Normal   BackOff    14s               kubelet            Back-off pulling image "localhost:1/devops-hotel11:missing-tag"
+  Warning  Failed     14s               kubelet            Error: ImagePullBackOff
+  Normal   Pulling    1s (x2 over 14s)  kubelet            Pulling image "localhost:1/devops-hotel11:missing-tag"
+  Warning  Failed     1s (x2 over 14s)  kubelet            Failed to pull image "localhost:1/devops-hotel11:missing-tag": failed to pull and unpack image "localhost:1/devops-hotel11:missing-tag": failed to resolve reference "localhost:1/devops-hotel11:missing-tag": failed to do request: Head "http://localhost:1/v2/devops-hotel11/manifests/missing-tag": dial tcp [::1]:1: connect: connection refused
+  Warning  Failed     1s (x2 over 14s)  kubelet            Error: ErrImagePull
+deployment.apps/hotel image updated
+deployment "hotel" successfully rolled out
+NAME                     READY   STATUS        RESTARTS   AGE
+hotel-5f956cbd7b-6vtc9   1/1     Running       0          27s
+hotel-5f956cbd7b-msvfh   1/1     Running       0          24s
+hotel-8fb5bbdf-bkjkb     0/1     Terminating   0          17s
+pod "hotel-5f956cbd7b-6vtc9" deleted
+Waiting for deployment "hotel" rollout to finish: 1 of 2 updated replicas are available...
+deployment "hotel" successfully rolled out
+NAME                     READY   STATUS    RESTARTS   AGE
+hotel-5f956cbd7b-msvfh   1/1     Running   0          27s
+hotel-5f956cbd7b-xgg6z   1/1     Running   0          2s
+--- before ---
+25000 100000
+134217728
+usage_usec 330876
+user_usec 113738
+system_usec 217137
+nr_periods 34
+nr_throttled 5
+throttled_usec 152213
+nr_bursts 0
+burst_usec 0
+--- after ---
+25000 100000
+134217728
+usage_usec 2335648
+user_usec 2070233
+system_usec 265414
+nr_periods 115
+nr_throttled 75
+throttled_usec 1515257
+nr_bursts 0
+burst_usec 0

@@ -1,0 +1,10 @@
+.git
+*.md
+tmp/
+*.log
+checks*.txt
+report.*
+Dockerfile*
+.dockerignore
+check.ps1
+dockerignore.sample

@@ -1,0 +1,6 @@
+healthy
+unhealthy
+m-to-ft : {"result":3.2808398950131235}
+ft-to-m : {"result":0.3048}
+km-to-mi : {"result":0.621371192237334}
+5516432

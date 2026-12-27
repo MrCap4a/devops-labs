@@ -1,0 +1,13 @@
+services:
+  pushgateway:
+    image: prom/pushgateway:v1.9.0
+    ports:
+      - "127.0.0.1:9091:9091"
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    ports:
+      - "127.0.0.1:9092:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - pushgateway

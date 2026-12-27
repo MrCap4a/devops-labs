@@ -1,0 +1,13 @@
+Локальная проверка конфигураций
+src\.golangci.yml: YAML parsed
+src\monitoring\compose.yml: YAML parsed
+src\monitoring\prometheus.yml: YAML parsed
+src\.github\workflows\ci.yml: YAML parsed
+src\.github\workflows\docker.yml: YAML parsed
+CI triggers and Go matrix: OK
+Remote GitHub/Docker/Prometheus execution: NOT RUN
+Service .go/go.mod/go.sum files match the tested lab6 project byte-for-byte.
+Service .go/go.mod/go.sum files match the tested lab6 project byte-for-byte.
+Service .go/go.mod/go.sum files match the tested lab6 project byte-for-byte.
+Service .go/go.mod/go.sum files match the tested lab6 project byte-for-byte.
+Service .go/go.mod/go.sum files match the tested lab6 project byte-for-byte.

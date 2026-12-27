@@ -1,0 +1,18 @@
+syntax = "proto3";
+package hotel;
+option go_package = "devops/hotel/pb";
+service Hotel {
+  rpc Create(Room) returns (ID);
+  rpc GetByID(ID) returns (Room);
+  rpc CheckIn(ID) returns (CheckInResult);
+}
+message Room {
+  string id = 1;
+  string hotel_name = 2;
+  string room_number = 3;
+  double price_per_night = 4;
+  bool occupied = 5;
+  int32 capacity = 6;
+}
+message ID { string id = 1; }
+message CheckInResult { bool ok = 1; }

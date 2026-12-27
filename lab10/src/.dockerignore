@@ -1,0 +1,8 @@
+.git
+.tools
+coverage.out
+*.log
+report.*
+screens
+
+.env

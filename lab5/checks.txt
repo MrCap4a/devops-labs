@@ -1,0 +1,152 @@
+Локальная часть Git проверена в Windows. Команды Linux/WSL не выполнены.
+
+$ D:\Program Files\Git\cmd\git.exe init -b main
+Initialized empty Git repository in C:/Users/calom/Documents/Codex/2026-11-12/new-chat/DevOps_lab4-7/lab5/git/.git/
+
+exit=0
+
+$ D:\Program Files\Git\cmd\git.exe config user.name Denis
+
+exit=0
+
+$ D:\Program Files\Git\cmd\git.exe config user.email 2212denis@gmail.com
+
+exit=0
+
+$ D:\Program Files\Git\cmd\git.exe add README.md
+
+exit=0
+
+$ D:\Program Files\Git\cmd\git.exe commit -m Initial laboratory description
+[main (root-commit) 981d3b3] Initial laboratory description
+ 1 file changed, 2 insertions(+)
+ create mode 100644 README.md
+
+exit=0
+
+$ D:\Program Files\Git\cmd\git.exe switch -c feature/commands
+Switched to a new branch 'feature/commands'
+
+exit=0
+
+$ D:\Program Files\Git\cmd\git.exe add linux-commands.md
+
+exit=0
+
+$ D:\Program Files\Git\cmd\git.exe commit -m Add Linux commands
+[feature/commands 5f2d0d5] Add Linux commands
+ 1 file changed, 14 insertions(+)
+ create mode 100644 linux-commands.md
+
+exit=0
+
+$ D:\Program Files\Git\cmd\git.exe switch main
+Switched to branch 'main'
+
+exit=0
+
+$ D:\Program Files\Git\cmd\git.exe merge --no-ff feature/commands -m Merge commands
+Merge made by the 'ort' strategy.
+ linux-commands.md | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+ create mode 100644 linux-commands.md
+
+exit=0
+
+$ D:\Program Files\Git\cmd\git.exe check-ignore sample.log sample.tmp .venv/example
+sample.log
+sample.tmp
+.venv/example
+
+exit=0
+
+$ D:\Program Files\Git\cmd\git.exe add .gitignore
+
+exit=0
+
+$ D:\Program Files\Git\cmd\git.exe commit -m Ignore temporary files
+[main d8da6cd] Ignore temporary files
+ 1 file changed, 3 insertions(+)
+ create mode 100644 .gitignore
+
+exit=0
+
+$ D:\Program Files\Git\cmd\git.exe add conflict.txt
+
+exit=0
+
+$ D:\Program Files\Git\cmd\git.exe commit -m Add conflict example
+[main 0132ac9] Add conflict example
+ 1 file changed, 1 insertion(+)
+ create mode 100644 conflict.txt
+
+exit=0
+
+$ D:\Program Files\Git\cmd\git.exe switch -c feature/conflict
+Switched to a new branch 'feature/conflict'
+
+exit=0
+
+$ D:\Program Files\Git\cmd\git.exe commit -am Change description in feature
+[feature/conflict d87956b] Change description in feature
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+exit=0
+
+$ D:\Program Files\Git\cmd\git.exe switch main
+Switched to branch 'main'
+
+exit=0
+
+$ D:\Program Files\Git\cmd\git.exe commit -am Change description in main
+[main 1654896] Change description in main
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+exit=0
+
+$ D:\Program Files\Git\cmd\git.exe merge feature/conflict
+Auto-merging conflict.txt
+CONFLICT (content): Merge conflict in conflict.txt
+Automatic merge failed; fix conflicts and then commit the result.
+
+exit=1
+
+<<<<<<< HEAD
+Description from main
+=======
+Description from feature
+>>>>>>> feature/conflict
+
+$ D:\Program Files\Git\cmd\git.exe diff --name-only --diff-filter=U
+conflict.txt
+
+exit=0
+
+$ D:\Program Files\Git\cmd\git.exe add conflict.txt
+
+exit=0
+
+$ D:\Program Files\Git\cmd\git.exe commit -m Resolve description conflict
+[main ffee4c6] Resolve description conflict
+
+exit=0
+
+$ D:\Program Files\Git\cmd\git.exe log --oneline --graph --all
+*   ffee4c6 Resolve description conflict
+|\  
+| * d87956b Change description in feature
+* | 1654896 Change description in main
+|/  
+* 0132ac9 Add conflict example
+* d8da6cd Ignore temporary files
+*   9eb96f8 Merge commands
+|\  
+| * 5f2d0d5 Add Linux commands
+|/  
+* 981d3b3 Initial laboratory description
+
+exit=0
+
+$ D:\Program Files\Git\cmd\git.exe status --short
+
+exit=0

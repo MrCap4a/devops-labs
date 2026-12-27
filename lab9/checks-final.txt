@@ -1,0 +1,17 @@
+REPOSITORY        TAG       DIGEST                                                                    IMAGE ID       CREATED          SIZE
+dsh-length-lab9   1         sha256:add1a6510af263132ed19003a4a2f7a17387e5909eff00d6ca9f3e8c93077446   add1a6510af2   2 seconds ago    5.8MB
+dsh-length-lab9   1.0       sha256:add1a6510af263132ed19003a4a2f7a17387e5909eff00d6ca9f3e8c93077446   add1a6510af2   2 seconds ago    5.8MB
+dsh-length-lab9   1.0.0     sha256:add1a6510af263132ed19003a4a2f7a17387e5909eff00d6ca9f3e8c93077446   add1a6510af2   2 seconds ago    5.8MB
+dsh-length-lab9   final     sha256:add1a6510af263132ed19003a4a2f7a17387e5909eff00d6ca9f3e8c93077446   add1a6510af2   2 seconds ago    5.8MB
+dsh-length-lab9   latest    sha256:add1a6510af263132ed19003a4a2f7a17387e5909eff00d6ca9f3e8c93077446   add1a6510af2   2 seconds ago    5.8MB
+dsh-length-lab9   stable    sha256:add1a6510af263132ed19003a4a2f7a17387e5909eff00d6ca9f3e8c93077446   add1a6510af2   2 seconds ago    5.8MB
+dsh-length-lab9   fast      sha256:966294efd7258031709053880b71a52c22643824f2d9b486fcfa12533aa7755e   966294efd725   31 seconds ago   14.7MB
+dsh-length-lab9   plain     sha256:23683e5544c5c9dc582471933f2d2c0ee289bfbf0b9f672b7544e375058cf8e3   23683e5544c5   2 minutes ago    8.88MB
+dsh-length-lab9   ignored   sha256:d29d3211dc8990738081fe9ce553916fc1a24936a99083432da76b08702b124d   d29d3211dc89   4 minutes ago    1.38GB
+dsh-length-lab9   naive     sha256:f50d476e76661053a792ba74ee5fe624799aa6990a9f71e70254c65150049cba   f50d476e7666   5 minutes ago    1.38GB
+2863764
+healthy
+unhealthy
+m-to-ft : {"result":3.2808398950131235}
+ft-to-m : {"result":0.3048}
+km-to-mi : {"result":0.621371192237334}

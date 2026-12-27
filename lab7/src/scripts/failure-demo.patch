@@ -1,0 +1,5 @@
+diff --git a/main.go b/main.go
+--- a/main.go
++++ b/main.go
+@@ -20,0 +21 @@
++var broken = undefinedVariable

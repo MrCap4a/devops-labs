@@ -1,0 +1,109 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 597B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/alpine:3.22
+#2 DONE 0.9s
+
+#3 [internal] load metadata for docker.io/library/golang:1.24-bookworm
+#3 DONE 1.8s
+
+#4 [builder 1/5] FROM docker.io/library/golang:1.24-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac
+#4 resolve docker.io/library/golang:1.24-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac 0.1s done
+#4 DONE 0.1s
+
+#5 [packer 1/4] FROM docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+#5 resolve docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f 0.1s done
+#5 sha256:710f3da1112f360bed5d2908205aeee86b9d04ecd471354cf7049a2f0bdb5c72 3.79MB / 3.79MB 14.9s done
+#5 extracting sha256:710f3da1112f360bed5d2908205aeee86b9d04ecd471354cf7049a2f0bdb5c72 0.7s done
+#5 DONE 15.8s
+
+#6 [packer 2/4] RUN apk add --no-cache upx
+#6 1.221 fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/APKINDEX.tar.gz
+#6 1.995 fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/community/x86_64/APKINDEX.tar.gz
+#6 3.186 (1/3) Installing libgcc (14.2.0-r6)
+#6 3.284 (2/3) Installing libstdc++ (14.2.0-r6)
+#6 3.589 (3/3) Installing upx (5.0.2-r0)
+#6 3.906 Executing busybox-1.37.0-r20.trigger
+#6 3.949 OK: 13 MiB in 19 packages
+#6 DONE 4.4s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 139B done
+#7 DONE 0.1s
+
+#8 [internal] load build context
+#8 transferring context: 2.83kB done
+#8 DONE 0.1s
+
+#9 [builder 2/5] WORKDIR /app
+#9 CACHED
+
+#10 [builder 3/5] COPY go.mod .
+#10 CACHED
+
+#11 [builder 4/5] COPY main.go main_test.go ./
+#11 DONE 0.2s
+
+#12 [builder 5/5] RUN go test ./... && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /length .
+#12 27.15 ok  	length-service	0.020s
+#12 DONE 52.6s
+
+#13 [plain 1/1] COPY --from=builder /length /length
+#13 DONE 0.1s
+
+#14 [packer 3/4] COPY --from=builder /length /length
+#14 DONE 0.3s
+
+#15 [builder 4/5] COPY main.go main_test.go ./
+#15 CACHED
+
+#16 [builder 3/5] COPY go.mod .
+#16 CACHED
+
+#17 [builder 5/5] RUN go test ./... && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /length .
+#17 CACHED
+
+#18 [packer 3/4] COPY --from=builder /length /length
+#18 CACHED
+
+#19 [packer 4/4] RUN upx -1 /length && upx -t /length
+#19 0.436                        Ultimate Packer for eXecutables
+#19 0.436                           Copyright (C) 1996 - 2025
+#19 0.988 UPX 5.0.2       Markus Oberhumer, Laszlo Molnar & John Reiser   Jul 20th 2025
+#19 0.988 
+#19 0.988         File size         Ratio      Format      Name
+#19 0.988    --------------------   ------   -----------   -----------
+#19 0.988    6217912 ->   2928912   47.10%   linux/amd64   length
+#19 0.988 
+#19 0.988 Packed 1 file.
+#19 0.995                        Ultimate Packer for eXecutables
+#19 0.995                           Copyright (C) 1996 - 2025
+#19 1.000 UPX 5.0.2       Markus Oberhumer, Laszlo Molnar & John Reiser   Jul 20th 2025
+#19 1.000 
+#19 1.000 testing /length [OK]
+#19 1.054 
+#19 1.054 Tested 1 file.
+#19 DONE 1.1s
+
+#20 [plain 1/1] COPY --from=builder /length /length
+#20 CACHED
+
+#21 [packed 1/1] COPY --from=packer /length /length
+#21 DONE 0.2s
+
+#22 exporting to image
+#22 exporting layers
+#22 exporting layers 0.7s done
+#22 exporting manifest sha256:b6f8f00ec81ee59826e79bdab0203f59c4cb943ad6073cd94e7ab502c0b9e24f 0.0s done
+#22 exporting config sha256:954505f59f3d7d5a7532d3094695044330417d1445b81a488fc6bf3e7e6b5169 0.0s done
+#22 exporting attestation manifest sha256:bd3bbe8ee3017003d84d37ee6140b2f8bc56c303b5038e10137516aad51c88d9
+#22 exporting attestation manifest sha256:bd3bbe8ee3017003d84d37ee6140b2f8bc56c303b5038e10137516aad51c88d9 0.1s done
+#22 exporting manifest list sha256:966294efd7258031709053880b71a52c22643824f2d9b486fcfa12533aa7755e 0.0s done
+#22 naming to docker.io/library/dsh-length-lab9:fast
+#22 naming to docker.io/library/dsh-length-lab9:fast done
+#22 unpacking to docker.io/library/dsh-length-lab9:fast
+#22 unpacking to docker.io/library/dsh-length-lab9:fast 0.2s done
+#22 DONE 1.2s

@@ -1,0 +1,49 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 622B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.24-bookworm
+#2 DONE 0.7s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 139B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [builder 1/5] FROM docker.io/library/golang:1.24-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac
+#5 resolve docker.io/library/golang:1.24-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac 0.1s done
+#5 DONE 0.1s
+
+#4 [internal] load build context
+#4 transferring context: 86B done
+#4 DONE 0.0s
+
+#6 [builder 3/5] COPY go.mod .
+#6 CACHED
+
+#7 [builder 4/5] COPY main.go main_test.go ./
+#7 CACHED
+
+#8 [builder 5/5] RUN go test ./... && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /length .
+#8 CACHED
+
+#9 [builder 2/5] WORKDIR /app
+#9 CACHED
+
+#10 [plain 1/1] COPY --from=builder /length /length
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:61fca6e51129f509f1bd89e009a8cbe0156eb6fbf2b2a02ffca103303c4e76a2 0.1s done
+#11 exporting config sha256:a06c7c205e2190cd225946c7ea2c535b1cc82a7c80633e9b4a261bd334c2bd05 0.0s done
+#11 exporting attestation manifest sha256:2b50cc2e2701dbc371658eef463c35bb839162711802401ac8926f8ee3687b96 0.1s done
+#11 exporting manifest list sha256:386974dafadce4b3841a5267dd8b567ed9269b3941dfd7b010dc40202fa81cb9
+#11 exporting manifest list sha256:386974dafadce4b3841a5267dd8b567ed9269b3941dfd7b010dc40202fa81cb9 0.0s done
+#11 naming to docker.io/library/dsh-length-lab9:plain done
+#11 unpacking to docker.io/library/dsh-length-lab9:plain 0.0s done
+#11 DONE 0.3s

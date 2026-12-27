@@ -1,0 +1,4 @@
+dsh-length-lab9:naive 334193870
+dsh-length-lab9:ignored 334092371
+dsh-length-lab9:plain 2654845
+dsh-length-lab9:1 5104919

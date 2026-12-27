@@ -1,0 +1,63 @@
+$ C:\workspace\devops-tools\go\bin\go.exe run ./task1
+Куб 1 = 1
+Куб 2 = 8
+Куб 3 = 27
+Куб 4 = 64
+Куб 5 = 125
+Куб 6 = 216
+Куб 7 = 343
+Куб 8 = 512
+Куб 9 = 729
+Куб 10 = 1000
+Квадрат 1 = 1
+Квадрат 2 = 4
+Квадрат 3 = 9
+Квадрат 4 = 16
+Квадрат 5 = 25
+Квадрат 6 = 36
+Квадрат 7 = 49
+Квадрат 8 = 64
+Квадрат 9 = 81
+Квадрат 10 = 100
+
+exit=0
+
+$ C:\workspace\devops-tools\go\bin\go.exe run ./task2
+Введите 10 целых чисел от -1000000 до 1000000:
+n=1 квадрат=1 куб=1
+n=2 квадрат=4 куб=8
+n=3 квадрат=9 куб=27
+n=4 квадрат=16 куб=64
+n=5 квадрат=25 куб=125
+n=6 квадрат=36 куб=216
+n=7 квадрат=49 куб=343
+n=8 квадрат=64 куб=512
+n=9 квадрат=81 куб=729
+n=10 квадрат=100 куб=1000
+
+exit=0
+
+$ C:\workspace\devops-tools\go\bin\go.exe test -v ./...
+?   	lab4/task1	[no test files]
+=== RUN   TestCalculate
+--- PASS: TestCalculate (0.00s)
+PASS
+ok  	lab4/task2	0.327s
+
+exit=0
+
+$ C:\workspace\devops-tools\go\bin\go.exe vet ./...
+
+exit=0
+
+$ C:\workspace\devops-tools\go\bin\go.exe run ./task2
+Введите 10 целых чисел от -1000000 до 1000000:
+Ошибка ввода: expected integer
+exit status 1
+
+exit=1
+
+$ C:\workspace\devops-tools\go\bin\go.exe test -race ./...
+go: -race requires cgo; enable cgo by setting CGO_ENABLED=1
+
+exit=2

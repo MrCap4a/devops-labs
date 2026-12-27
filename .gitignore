@@ -1,0 +1,26 @@
+# Local secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.pfx
+*.p12
+# Generated / local tool files
+.tools/
+.venv/
+__pycache__/
+*.log
+*.tmp
+*.exe
+*.test
+coverage.out
+coverage.html
+server
+server.exe
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
